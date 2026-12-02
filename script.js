@@ -292,4 +292,186 @@
       window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     });
   }
+
+  // 8. Live Clinic Status Badge (IST: 8:00 AM – 9:00 PM Daily)
+  var liveStatusBadge = document.getElementById("liveStatusBadge");
+  var liveStatusText = document.getElementById("liveStatusText");
+
+  if (liveStatusBadge && liveStatusText) {
+    try {
+      var nowUtc = new Date();
+      var istString = nowUtc.toLocaleString("en-US", { timeZone: "Asia/Kolkata", hour12: false });
+      var istDate = new Date(istString);
+      var hour = istDate.getHours();
+      var isOpen = hour >= 8 && hour < 21;
+
+      if (isOpen) {
+        liveStatusBadge.classList.remove("pill-badge--closed");
+        liveStatusText.textContent = "Open Now · Closes 9:00 PM (Mon–Sun)";
+      } else {
+        liveStatusBadge.classList.add("pill-badge--closed");
+        liveStatusText.textContent =
+          hour < 8 ? "Opens Today at 8:00 AM (8 AM – 9 PM)" : "Opens Tomorrow at 8:00 AM (8 AM – 9 PM)";
+      }
+    } catch (e) {
+      liveStatusText.textContent = "Open Daily · 8:00 AM – 9:00 PM";
+    }
+  }
+
+  // 9. Interactive Test Directory Search & Preparation Filter
+  var testSearchInput = document.getElementById("testSearchInput");
+  var prepPills = document.querySelectorAll(".prep-pill");
+  var testRows = document.querySelectorAll("#testDirectory .test-row");
+  var testEmptyMsg = document.getElementById("testEmptyMsg");
+  var notesField = document.getElementById("notes");
+  var activePrepFilter = "all";
+
+  function applyTestFilters() {
+    if (!testRows.length) return;
+    var query = testSearchInput ? testSearchInput.value.trim().toLowerCase() : "";
+    var visibleCount = 0;
+
+    testRows.forEach(function (row) {
+      var prep = row.getAttribute("data-prep") || "";
+      var keywords = (row.getAttribute("data-keywords") || "").toLowerCase();
+      var text = (row.textContent || "").toLowerCase();
+
+      var matchesPrep = activePrepFilter === "all" || prep === activePrepFilter;
+      var matchesQuery = !query || keywords.indexOf(query) !== -1 || text.indexOf(query) !== -1;
+      var show = matchesPrep && matchesQuery;
+
+      row.classList.toggle("is-hidden", !show);
+      if (show) visibleCount += 1;
+    });
+
+    if (testEmptyMsg) {
+      testEmptyMsg.classList.toggle("is-visible", visibleCount === 0);
+    }
+  }
+
+  if (testSearchInput) {
+    testSearchInput.addEventListener("input", applyTestFilters);
+  }
+
+  prepPills.forEach(function (pill) {
+    pill.addEventListener("click", function () {
+      activePrepFilter = pill.getAttribute("data-prep") || "all";
+      prepPills.forEach(function (p) {
+        p.classList.remove("is-active");
+      });
+      pill.classList.add("is-active");
+      applyTestFilters();
+    });
+  });
+
+  document.querySelectorAll(".book-test-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var row = btn.closest(".test-row");
+      var testName = btn.getAttribute("data-test") || "";
+      var targetService = row ? row.getAttribute("data-service") : "";
+
+      if (serviceSelect && targetService) {
+        serviceSelect.value = targetService;
+      }
+      if (notesField && testName) {
+        notesField.value = "Inquiring for: " + testName;
+      }
+      if (bookingSection) {
+        bookingSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      if (patientNameInput) {
+        setTimeout(function () {
+          patientNameInput.focus({ preventScroll: true });
+        }, 350);
+      }
+    });
+  });
+
+  // 10. Copy Clinic Address & Plus Code
+  var copyAddressBtn = document.getElementById("copyAddressBtn");
+  if (copyAddressBtn) {
+    var defaultCopyLabel = copyAddressBtn.textContent;
+    copyAddressBtn.addEventListener("click", function () {
+      var fullAddr =
+        "Odhav Diagnostics, Shop No. 21, 1st Floor, Chamunda Dream City, Koparli Rd, Opposite Dhanlaxmi Building, Chhiri, Chharwada, Vapi, Gujarat 396195 (Plus Code: 9WHP+F3 Vapi, Gujarat)";
+
+      function showCopied() {
+        copyAddressBtn.textContent = "Address Copied ✓";
+        setTimeout(function () {
+          copyAddressBtn.textContent = defaultCopyLabel;
+        }, 2200);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fullAddr).then(showCopied).catch(showCopied);
+      } else {
+        showCopied();
+      }
+    });
+  }
+
+  // 11. Active Nav Link on Scroll & Back-to-Top Button
+  var navSectionLinks = document.querySelectorAll(".nav-links a[href^='#']");
+  var backToTopBtn = document.getElementById("backToTop");
+  var trackedSections = [];
+
+  navSectionLinks.forEach(function (link) {
+    var targetId = link.getAttribute("href").slice(1);
+    var sectionEl = document.getElementById(targetId);
+    if (sectionEl) {
+      trackedSections.push({ id: targetId, el: sectionEl, link: link });
+    }
+  });
+
+  function onScrollUpdate() {
+    var scrollPos = window.scrollY || window.pageYOffset;
+
+    if (backToTopBtn) {
+      backToTopBtn.classList.toggle("is-visible", scrollPos > 520);
+    }
+
+    var currentId = "";
+    trackedSections.forEach(function (item) {
+      if (scrollPos + 140 >= item.el.offsetTop) {
+        currentId = item.id;
+      }
+    });
+
+    trackedSections.forEach(function (item) {
+      item.link.classList.toggle("is-active", item.id === currentId);
+    });
+  }
+
+  window.addEventListener("scroll", onScrollUpdate, { passive: true });
+  onScrollUpdate();
+
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  // 12. Subtle Scroll-Reveal Animations
+  var revealTargets = document.querySelectorAll(
+    ".service-card, .package-card, .process-step, .review-card, .trust-item"
+  );
+
+  if ("IntersectionObserver" in window && revealTargets.length) {
+    var revealObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+    );
+
+    revealTargets.forEach(function (el) {
+      el.classList.add("reveal");
+      revealObserver.observe(el);
+    });
+  }
 })();

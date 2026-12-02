@@ -266,7 +266,10 @@
         <div>
           <div class="hero__badges">
             <span class="pill-badge pill-badge--rating">★ 4.7 Google Rating (13 Reviews)</span>
-            <span class="pill-badge pill-badge--open">● Open Daily · 8:00 AM – 9:00 PM</span>
+            <span class="pill-badge pill-badge--open" id="liveStatusBadge">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span id="liveStatusText">Open Daily · 8:00 AM – 9:00 PM</span>
+            </span>
             <span class="pill-badge">Chhiri, Vapi · Gujarat</span>
           </div>
 
@@ -586,6 +589,171 @@
             </ul>
           </article>
         </div>
+
+        <!-- Interactive Test Search & Preparation Guide -->
+        <div class="test-finder" id="test-finder">
+          <div class="test-finder__head">
+            <div>
+              <h3>Quick Test &amp; Preparation Finder</h3>
+              <p>Search common tests to check fasting requirements before visiting, then book in one click.</p>
+            </div>
+            <div class="test-finder__controls">
+              <div class="search-input-wrap">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  type="search"
+                  id="testSearchInput"
+                  placeholder="Search test (e.g. Thyroid, TMT, HbA1c, CBC)..."
+                  aria-label="Search diagnostic tests and preparation requirements"
+                />
+              </div>
+              <div class="prep-pills" role="group" aria-label="Filter tests by preparation">
+                <button type="button" class="prep-pill is-active" data-prep="all">All Tests</button>
+                <button type="button" class="prep-pill" data-prep="fasting">Fasting Needed</button>
+                <button type="button" class="prep-pill" data-prep="no-fasting">No Fasting</button>
+                <button type="button" class="prep-pill" data-prep="cardiac">TMT &amp; ECG</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="test-directory" id="testDirectory">
+            <div class="test-row" data-prep="no-fasting" data-service="Pathology / Blood Test" data-keywords="cbc complete blood count hemoglobin platelets esr fever">
+              <div class="test-row__main">
+                <strong>Complete Blood Count (CBC) &amp; ESR</strong>
+                <span>Blood Sample · General health, infection &amp; anemia check</span>
+              </div>
+              <span class="prep-badge prep-badge--ok">No Fasting</span>
+              <button type="button" class="btn btn--outline btn--sm book-test-btn" data-test="Complete Blood Count (CBC) &amp; ESR">Book Test</button>
+            </div>
+
+            <div class="test-row" data-prep="fasting" data-service="Pathology / Blood Test" data-keywords="fasting blood sugar glucose diabetes fbs">
+              <div class="test-row__main">
+                <strong>Fasting Blood Sugar (FBS)</strong>
+                <span>Blood Sample · Diabetes screening (visit 8:00 AM onwards)</span>
+              </div>
+              <span class="prep-badge prep-badge--fast">8–10 hrs Fasting</span>
+              <button type="button" class="btn btn--outline btn--sm book-test-btn" data-test="Fasting Blood Sugar (FBS)">Book Test</button>
+            </div>
+
+            <div class="test-row" data-prep="no-fasting" data-service="Pathology / Blood Test" data-keywords="hba1c glycosylated hemoglobin 3 month sugar diabetes">
+              <div class="test-row__main">
+                <strong>HbA1c (3-Month Sugar Average)</strong>
+                <span>Blood Sample · Long-term blood glucose control</span>
+              </div>
+              <span class="prep-badge prep-badge--ok">No Fasting</span>
+              <button type="button" class="btn btn--outline btn--sm book-test-btn" data-test="HbA1c (3-Month Sugar Average)">Book Test</button>
+            </div>
+
+            <div class="test-row" data-prep="fasting" data-service="Pathology / Blood Test" data-keywords="lipid profile cholesterol triglycerides hdl ldl heart">
+              <div class="test-row__main">
+                <strong>Complete Lipid Profile</strong>
+                <span>Blood Sample · Total cholesterol, HDL, LDL &amp; triglycerides</span>
+              </div>
+              <span class="prep-badge prep-badge--fast">10–12 hrs Fasting</span>
+              <button type="button" class="btn btn--outline btn--sm book-test-btn" data-test="Complete Lipid Profile">Book Test</button>
+            </div>
+
+            <div class="test-row" data-prep="no-fasting" data-service="Pathology / Blood Test" data-keywords="thyroid t3 t4 tsh hormone">
+              <div class="test-row__main">
+                <strong>Thyroid Profile (T3, T4, TSH)</strong>
+                <span>Blood Sample · Thyroid hormone balance evaluation</span>
+              </div>
+              <span class="prep-badge prep-badge--ok">No Fasting</span>
+              <button type="button" class="btn btn--outline btn--sm book-test-btn" data-test="Thyroid Profile (T3, T4, TSH)">Book Test</button>
+            </div>
+
+            <div class="test-row" data-prep="no-fasting" data-service="Pathology / Blood Test" data-keywords="lft kft liver kidney function creatinine sgpt sgot">
+              <div class="test-row__main">
+                <strong>Liver (LFT) &amp; Kidney (KFT) Function</strong>
+                <span>Blood Sample · Bilirubin, SGOT/SGPT, creatinine &amp; urea</span>
+              </div>
+              <span class="prep-badge prep-badge--ok">No Fasting</span>
+              <button type="button" class="btn btn--outline btn--sm book-test-btn" data-test="Liver (LFT) &amp; Kidney (KFT) Function">Book Test</button>
+            </div>
+
+            <div class="test-row" data-prep="no-fasting" data-service="Pathology / Blood Test" data-keywords="vitamin d b12 calcium bone fatigue">
+              <div class="test-row__main">
+                <strong>Vitamin D &amp; Vitamin B12 Panel</strong>
+                <span>Blood Sample · Energy, nerve &amp; bone nutrition check</span>
+              </div>
+              <span class="prep-badge prep-badge--ok">No Fasting</span>
+              <button type="button" class="btn btn--outline btn--sm book-test-btn" data-test="Vitamin D &amp; Vitamin B12 Panel">Book Test</button>
+            </div>
+
+            <div class="test-row" data-prep="cardiac" data-service="TMT (Treadmill Stress Test)" data-keywords="tmt treadmill stress test cardiac heart exercise">
+              <div class="test-row__main">
+                <strong>TMT (Treadmill Stress Test)</strong>
+                <span>Cardiac Exercise Test · Wear comfortable shoes &amp; light meal 2 hrs prior</span>
+              </div>
+              <span class="prep-badge prep-badge--cardiac">Light Meal 2h Prior</span>
+              <button type="button" class="btn btn--outline btn--sm book-test-btn" data-test="TMT (Treadmill Stress Test)">Book Test</button>
+            </div>
+
+            <div class="test-row" data-prep="cardiac" data-service="ECG (Electrocardiogram) &amp; Reports" data-keywords="ecg electrocardiogram heart rhythm report 12 lead">
+              <div class="test-row__main">
+                <strong>12-Lead Resting ECG &amp; Reports</strong>
+                <span>Cardiac Trace · Quick, painless heart rhythm recording &amp; printout</span>
+              </div>
+              <span class="prep-badge prep-badge--ok">No Fasting</span>
+              <button type="button" class="btn btn--outline btn--sm book-test-btn" data-test="12-Lead Resting ECG &amp; Reports">Book Test</button>
+            </div>
+
+            <div class="test-row" data-prep="no-fasting" data-service="Digital X-Ray" data-keywords="x-ray xray chest orthopedic spine joint">
+              <div class="test-row__main">
+                <strong>Digital X-Ray (Chest / Orthopedic)</strong>
+                <span>Radiography · Remove metal jewelry/accessories before scan</span>
+              </div>
+              <span class="prep-badge prep-badge--ok">No Fasting</span>
+              <button type="button" class="btn btn--outline btn--sm book-test-btn" data-test="Digital X-Ray">Book Test</button>
+            </div>
+          </div>
+
+          <p class="test-finder__empty" id="testEmptyMsg">
+            No matching test in quick list — call <a href="tel:+917383282266">+91 73832 82266</a> or enter your prescription test in the booking form below.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Step Patient Journey -->
+    <section class="section section--tint" id="process">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow">Simple 4-Step Process</span>
+          <h2 class="section-title">How Your Visit Works at Odhav Diagnostics</h2>
+          <p class="section-subtitle">
+            Designed to keep every visit smooth, transparent, and stress-free from arrival to report collection.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-step">
+            <span class="process-step__num">01</span>
+            <h3>Walk In or Request Slot</h3>
+            <p>Visit any day between 8:00 AM and 9:00 PM, or message us via WhatsApp ahead of time.</p>
+          </article>
+
+          <article class="process-step">
+            <span class="process-step__num">02</span>
+            <h3>Clear Prep Check</h3>
+            <p>Our desk team verifies your prescription, confirms fasting status, and explains every test clearly.</p>
+          </article>
+
+          <article class="process-step">
+            <span class="process-step__num">03</span>
+            <h3>Gentle Testing &amp; Care</h3>
+            <p>Blood sampling, TMT, 12-Lead ECG, or X-Ray performed calmly with polite staff assistance.</p>
+          </article>
+
+          <article class="process-step">
+            <span class="process-step__num">04</span>
+            <h3>Prompt Reports &amp; Support</h3>
+            <p>Receive clear diagnostic reports along with helpful guidance from our doctor and team.</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -848,6 +1016,25 @@
               <small>Based on 13 Google Reviews · Health Checkups &amp; Medical Tests</small>
             </div>
           </div>
+
+          <div class="rating-bars" aria-label="Google star rating distribution">
+            <div class="rating-bar-row">
+              <span>5 ★</span>
+              <div class="rating-track"><div class="rating-fill" style="width: 77%"></div></div>
+              <span>10</span>
+            </div>
+            <div class="rating-bar-row">
+              <span>4 ★</span>
+              <div class="rating-track"><div class="rating-fill" style="width: 15%"></div></div>
+              <span>2</span>
+            </div>
+            <div class="rating-bar-row">
+              <span>3 ★</span>
+              <div class="rating-track"><div class="rating-fill" style="width: 8%"></div></div>
+              <span>1</span>
+            </div>
+          </div>
+
           <a
             href="https://maps.app.goo.gl/Ti3DTA3LVd7xH9qB8"
             target="_blank"
@@ -899,6 +1086,51 @@
               <strong>Dayashankar Saroj</strong>
               <span>Google Review · 5 ★</span>
             </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="stars" aria-label="5 stars">★★★★★</div>
+              <p>
+                "Cooperative doctor and helpful staff who make health checkups comfortable and well-organized from start
+                to finish."
+              </p>
+            </div>
+            <div class="review-card__author">
+              <strong>Vipul Shah</strong>
+              <span>Google Review · 5 ★</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="stars" aria-label="5 stars">★★★★★</div>
+              <p>
+                "Overall a very good diagnostic experience with prompt service, clear instructions, and attentive care."
+              </p>
+            </div>
+            <div class="review-card__author">
+              <strong>Nikunj Kansara</strong>
+              <span>Google Review · 5 ★</span>
+            </div>
+          </article>
+
+          <article class="review-card review-card--cta">
+            <div>
+              <span class="eyebrow">Google Maps Reviews</span>
+              <h3>Visited Odhav Diagnostics Recently?</h3>
+              <p>
+                Read all 13 verified reviews on Google Maps or share your experience with our team in Chhiri, Vapi.
+              </p>
+            </div>
+            <a
+              href="https://maps.app.goo.gl/Ti3DTA3LVd7xH9qB8"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--primary btn--sm"
+            >
+              Read / Write Google Review ↗
+            </a>
           </article>
         </div>
       </div>
@@ -972,14 +1204,19 @@
               </div>
             </div>
 
-            <a
-              href="https://maps.app.goo.gl/Ti3DTA3LVd7xH9qB8"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn--outline btn--full"
-            >
-              Open in Google Maps ↗
-            </a>
+            <div class="contact-actions-pair">
+              <a
+                href="https://maps.app.goo.gl/Ti3DTA3LVd7xH9qB8"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--outline"
+              >
+                Open in Google Maps ↗
+              </a>
+              <button type="button" class="btn btn--outline" id="copyAddressBtn">
+                Copy Address &amp; Plus Code
+              </button>
+            </div>
           </div>
 
           <!-- Right: Booking Inquiry Form -->
@@ -1121,6 +1358,13 @@
       Directions ↗
     </a>
   </div>
+
+  <!-- Desktop Back to Top Button -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
 
   <script src="script.js"></script>
 </body>

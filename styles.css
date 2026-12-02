@@ -46,6 +46,7 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: clip;
 }
 
 body {
@@ -327,10 +328,32 @@ ul {
   font-weight: 600;
   color: var(--text-muted);
   white-space: nowrap;
+  position: relative;
+  padding: 0.35rem 0;
 }
 
-.nav-links a:hover {
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a.is-active {
   color: var(--primary);
+}
+
+.nav-links a:hover::after,
+.nav-links a.is-active::after {
+  transform: scaleX(1);
 }
 
 .nav-actions {
@@ -435,6 +458,39 @@ ul {
   background: var(--bg-tint-green);
   border-color: #bfe7d6;
   color: #0e6b4a;
+}
+
+.pill-badge--closed {
+  background: #fff7ed;
+  border-color: #fed7aa;
+  color: #9a3412;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 rgba(24, 154, 108, 0.55);
+  animation: pulseRing 2.2s infinite;
+  flex-shrink: 0;
+}
+
+.pill-badge--closed .pulse-dot {
+  background: #ea580c;
+  animation: none;
+}
+
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(24, 154, 108, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(24, 154, 108, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(24, 154, 108, 0);
+  }
 }
 
 .hero__title {
@@ -798,6 +854,250 @@ ul {
 }
 
 /* ==========================================================================
+   Interactive Test Search & Preparation Finder
+   ========================================================================== */
+
+.test-finder {
+  margin-top: 2.5rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.65rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.test-finder__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.25rem;
+}
+
+.test-finder__head h3 {
+  font-size: 1.22rem;
+  margin-bottom: 0.25rem;
+}
+
+.test-finder__head p {
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.test-finder__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.search-input-wrap {
+  position: relative;
+  min-width: 270px;
+  flex: 1 1 270px;
+}
+
+.search-input-wrap svg {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-input-wrap input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 0.62rem 0.9rem 0.62rem 2.45rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--bg-page);
+  color: var(--text-main);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.search-input-wrap input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: var(--bg-surface);
+  box-shadow: 0 0 0 3px rgba(15, 118, 138, 0.14);
+}
+
+.prep-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.prep-pill {
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.prep-pill:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.prep-pill.is-active {
+  background: var(--bg-dark);
+  border-color: var(--bg-dark);
+  color: #ffffff;
+}
+
+.test-directory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.test-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.95rem 1.05rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  transition: border-color var(--transition), background-color var(--transition), transform var(--transition);
+}
+
+.test-row:hover {
+  border-color: var(--primary);
+  background: var(--bg-surface);
+  transform: translateY(-1px);
+}
+
+.test-row.is-hidden {
+  display: none;
+}
+
+.test-row__main {
+  min-width: 0;
+  flex: 1;
+}
+
+.test-row__main strong {
+  display: block;
+  font-size: 0.94rem;
+  color: var(--text-main);
+  margin-bottom: 0.12rem;
+}
+
+.test-row__main span {
+  display: block;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+.prep-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.prep-badge--ok {
+  background: var(--bg-tint-green);
+  color: var(--accent-dark);
+}
+
+.prep-badge--fast {
+  background: #fff7ed;
+  color: #9a3412;
+  border: 1px solid #fed7aa;
+}
+
+.prep-badge--cardiac {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+}
+
+.test-finder__empty {
+  display: none;
+  margin: 1rem 0 0;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-tint);
+  text-align: center;
+  font-size: 0.92rem;
+}
+
+.test-finder__empty.is-visible {
+  display: block;
+}
+
+/* ==========================================================================
+   4-Step Patient Journey
+   ========================================================================== */
+
+.section--tint {
+  background: linear-gradient(180deg, #edf6f8 0%, #f7fafb 100%);
+  border-top: 1px solid var(--border);
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.process-step {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 1.35rem;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.process-step:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.process-step__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #ffffff;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  margin-bottom: 0.95rem;
+}
+
+.process-step h3 {
+  font-size: 1.04rem;
+  margin-bottom: 0.4rem;
+}
+
+.process-step p {
+  font-size: 0.88rem;
+  margin: 0;
+}
+
+/* ==========================================================================
    Health Checkup Packages
    ========================================================================== */
 
@@ -1013,9 +1313,40 @@ ul {
   font-size: 1rem;
 }
 
+.rating-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 210px;
+  flex: 0 1 260px;
+}
+
+.rating-bar-row {
+  display: grid;
+  grid-template-columns: 28px 1fr 22px;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.rating-track {
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(15, 118, 138, 0.12);
+  overflow: hidden;
+}
+
+.rating-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #e59a1a, #f5b942);
+}
+
 .reviews-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
   gap: 1.25rem;
 }
 
@@ -1051,6 +1382,16 @@ ul {
 
 .review-card__author span {
   color: var(--text-muted);
+}
+
+.review-card--cta {
+  background: linear-gradient(135deg, #edf7f9 0%, #eaf7f1 100%);
+  border-color: #c2dfe6;
+}
+
+.review-card--cta h3 {
+  font-size: 1.08rem;
+  margin-bottom: 0.45rem;
 }
 
 /* ==========================================================================
@@ -1258,6 +1599,59 @@ ul {
   display: none;
 }
 
+.contact-actions-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.back-to-top {
+  position: fixed;
+  right: 1.4rem;
+  bottom: 1.4rem;
+  z-index: 55;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--primary);
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity var(--transition), transform var(--transition), background-color var(--transition), color var(--transition);
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
@@ -1269,13 +1663,18 @@ ul {
     grid-template-columns: 1fr;
   }
 
-  .packages-grid {
+  .packages-grid,
+  .process-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .cards-grid,
-  .reviews-grid {
+  .test-directory {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .test-directory {
+    grid-template-columns: 1fr;
   }
 
   .trust-grid {
@@ -1351,12 +1750,36 @@ ul {
   .about-highlights,
   .cards-grid,
   .packages-grid,
+  .process-grid,
   .reviews-grid,
   .trust-grid,
   .form-grid,
   .booking-actions,
+  .contact-actions-pair,
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+
+  .search-input-wrap {
+    min-width: 100%;
+  }
+
+  .test-row {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .test-row__main {
+    flex: 1 1 100%;
+    margin-bottom: 0.2rem;
+  }
+
+  .test-row .book-test-btn {
+    margin-left: auto;
+  }
+
+  .back-to-top {
+    display: none;
   }
 
   body {
