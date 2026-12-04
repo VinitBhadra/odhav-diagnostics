@@ -2333,3 +2333,14 @@ ul {
     overscroll-behavior: contain;
   }
 }
+
+@media (min-width: 769px) and (max-width: 900px) {
+  .nav-links,
+  .nav-actions {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+}
