@@ -453,7 +453,7 @@
 
   // 12. Subtle Scroll-Reveal Animations
   var revealTargets = document.querySelectorAll(
-    ".service-card, .package-card, .process-step, .review-card, .trust-item"
+    ".service-card, .package-card, .process-step, .review-card, .trust-item, .screen-guide, .visit-checklist, .stat"
   );
 
   if ("IntersectionObserver" in window && revealTargets.length) {
@@ -474,4 +474,116 @@
       revealObserver.observe(el);
     });
   }
+  // 13. Scroll Progress Bar
+  var scrollProgress = document.getElementById("scrollProgress");
+  if (scrollProgress) {
+    var updateProgress = function () {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var ratio = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+      scrollProgress.style.transform = "scaleX(" + ratio + ")";
+    };
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    updateProgress();
+  }
+
+  // 14. Animated Stat Counters
+  var statNums = document.querySelectorAll(".stat__num[data-count]");
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function animateCount(el) {
+    var target = parseFloat(el.getAttribute("data-count") || "0");
+    var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+    var duration = 1200;
+    var start = null;
+
+    function step(ts) {
+      if (start === null) start = ts;
+      var progress = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = (target * eased).toFixed(decimals);
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  if (statNums.length && !reduceMotion && "IntersectionObserver" in window) {
+    var statObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            animateCount(entry.target);
+            statObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.4 }
+    );
+    statNums.forEach(function (el) {
+      statObserver.observe(el);
+    });
+  }
+
+  // 15. Health Screening Guide Tabs
+  var screenTabs = document.querySelectorAll(".screen-tab");
+  var screenPanels = document.querySelectorAll(".screen-panel");
+
+  function activateScreenTab(tab, focus) {
+    var key = tab.getAttribute("data-screen");
+    screenTabs.forEach(function (t) {
+      var isCurrent = t === tab;
+      t.classList.toggle("is-active", isCurrent);
+      t.setAttribute("aria-selected", isCurrent ? "true" : "false");
+      t.setAttribute("tabindex", isCurrent ? "0" : "-1");
+    });
+    screenPanels.forEach(function (panel) {
+      var isCurrent = panel.id === "screen-panel-" + key;
+      panel.classList.toggle("is-active", isCurrent);
+      panel.hidden = !isCurrent;
+    });
+    if (focus) tab.focus();
+  }
+
+  screenTabs.forEach(function (tab, idx) {
+    tab.setAttribute("tabindex", idx === 0 ? "0" : "-1");
+    tab.addEventListener("click", function () {
+      activateScreenTab(tab, false);
+    });
+    tab.addEventListener("keydown", function (e) {
+      var next = null;
+      if (e.key === "ArrowRight") next = screenTabs[(idx + 1) % screenTabs.length];
+      if (e.key === "ArrowLeft") next = screenTabs[(idx - 1 + screenTabs.length) % screenTabs.length];
+      if (next) {
+        e.preventDefault();
+        activateScreenTab(next, true);
+      }
+    });
+  });
+
+  document.querySelectorAll(".screen-book-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var panel = btn.closest(".screen-panel");
+      var title = btn.getAttribute("data-screen-title") || "";
+      var tests = panel
+        ? Array.prototype.map.call(panel.querySelectorAll(".screen-tests li"), function (li) {
+            return li.textContent.trim();
+          })
+        : [];
+
+      if (serviceSelect) {
+        serviceSelect.value = "Complete Full Body Checkup";
+      }
+      if (notesField) {
+        notesField.value = "Screening for " + title + ": " + tests.join(", ");
+      }
+      if (bookingSection) {
+        bookingSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      if (patientNameInput) {
+        setTimeout(function () {
+          patientNameInput.focus({ preventScroll: true });
+        }, 350);
+      }
+    });
+  });
 })();
