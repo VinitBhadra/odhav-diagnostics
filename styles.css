@@ -2323,3 +2323,12 @@ ul {
     display: none;
   }
 }
+
+@media (max-width: 768px) {
+  .mobile-menu.is-open {
+    max-height: calc(100vh - 74px - 72px);
+    max-height: calc(100dvh - 74px - 72px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
