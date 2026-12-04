@@ -571,7 +571,7 @@
         : [];
 
       if (serviceSelect) {
-        serviceSelect.value = "Complete Full Body Checkup";
+        serviceSelect.value = btn.getAttribute("data-service") || "Complete Full Body Checkup";
       }
       if (notesField) {
         notesField.value = "Screening for " + title + ": " + tests.join(", ");
