@@ -160,6 +160,38 @@
                 "@type": "Answer",
                 "text": "We are situated at Shop No. 21 on the 1st Floor of Chamunda Dream City, Koparli Road, directly opposite Dhanlaxmi Building in Chhiri / Chharwada, Vapi (396195). Use Plus Code 9WHP+F3 Vapi or tap Get Google Maps Directions on this page."
               }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I take my regular medicines before a blood test?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "In most cases you can continue your regular medicines with plain water. For sugar or thyroid tests, inform our desk team about the medicines you take so the sample timing can be planned correctly. Always follow your doctor's specific advice."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is an ECG test painful? How long does it take?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. A 12-Lead ECG is completely painless and non-invasive. Small electrodes are placed on the chest, arms and legs to record your heart rhythm, and the recording itself takes only a few minutes."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What should I wear and eat before a TMT (Treadmill Stress Test)?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Wear comfortable clothes and sports shoes, have a light meal about 2 hours before the test, and avoid smoking or caffeine beforehand. Bring your previous cardiac reports and a list of current medicines."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you handle group or corporate health checkups?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. We coordinate pre-employment, annual and half-yearly staff screenings for factories, offices and GIDC companies in and around Vapi. Call us to plan a group schedule."
+              }
             }
           ]
         }
@@ -168,6 +200,8 @@
   </script>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
   <!-- Top Utility Bar -->
   <div class="utility-bar">
     <div class="container utility-bar__inner">
@@ -217,6 +251,7 @@
         <div class="nav-links">
           <a href="#services">Services</a>
           <a href="#packages">Packages</a>
+          <a href="#screening">Health Guide</a>
           <a href="#guide">Patient Guide</a>
           <a href="#reviews">Reviews</a>
           <a href="#contact">Contact</a>
@@ -248,6 +283,7 @@
       <div class="mobile-menu__links">
         <a href="#services">Diagnostic Services</a>
         <a href="#packages">Health Checkup Packages</a>
+        <a href="#screening">Screening Guide by Age</a>
         <a href="#guide">Patient Guide &amp; Prep</a>
         <a href="#reviews">Patient Reviews</a>
         <a href="#contact">Location &amp; Hours</a>
@@ -314,6 +350,16 @@
         </div>
 
         <div class="hero__visual">
+          <div class="hero-float hero-float--top" aria-hidden="true">
+            <span class="hero-float__icon">★</span>
+            <span><strong>4.7 / 5</strong><small>Google patient rating</small></span>
+          </div>
+          <div class="hero-float hero-float--bottom" aria-hidden="true">
+            <span class="hero-float__icon hero-float__icon--green">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+            </span>
+            <span><strong>8 AM – 9 PM</strong><small>Open all 7 days</small></span>
+          </div>
           <div
             class="hero-carousel"
             id="heroCarousel"
@@ -455,6 +501,28 @@
             <h3>Women-Owned &amp; Inclusive</h3>
             <p>Respectful, welcoming, and LGBTQ+ friendly healthcare environment.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Numbers Band -->
+    <section class="stats-band" aria-label="Odhav Diagnostics at a glance">
+      <div class="container stats-grid">
+        <div class="stat">
+          <span class="stat__num" data-count="4.7" data-decimals="1">4.7</span><span class="stat__suffix">★</span>
+          <span class="stat__label">Average Google rating</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num" data-count="13">13</span><span class="stat__suffix">hrs</span>
+          <span class="stat__label">Open every day, 8 AM – 9 PM</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num" data-count="7">7</span><span class="stat__suffix">days</span>
+          <span class="stat__label">A week, including Sundays</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num" data-count="6">6</span><span class="stat__suffix">+</span>
+          <span class="stat__label">Diagnostic service categories</span>
         </div>
       </div>
     </section>
@@ -905,6 +973,167 @@
       </div>
     </section>
 
+    <!-- Health Screening Guide by Age & Lifestyle -->
+    <section class="section section--tint" id="screening">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow">Health Screening Guide</span>
+          <h2 class="section-title">Which Tests Should You Get?</h2>
+          <p class="section-subtitle">
+            Choose your age group or health profile to see commonly recommended screening tests and how often to
+            repeat them.
+          </p>
+        </div>
+
+        <div class="screen-guide">
+          <div class="screen-tabs" role="tablist" aria-label="Choose age group or health profile">
+            <button type="button" class="screen-tab is-active" role="tab" id="screen-tab-young" aria-controls="screen-panel-young" aria-selected="true" data-screen="young">18 – 30 yrs</button>
+            <button type="button" class="screen-tab" role="tab" id="screen-tab-adult" aria-controls="screen-panel-adult" aria-selected="false" data-screen="adult">30 – 45 yrs</button>
+            <button type="button" class="screen-tab" role="tab" id="screen-tab-mid" aria-controls="screen-panel-mid" aria-selected="false" data-screen="mid">45 – 60 yrs</button>
+            <button type="button" class="screen-tab" role="tab" id="screen-tab-senior" aria-controls="screen-panel-senior" aria-selected="false" data-screen="senior">60+ yrs</button>
+            <button type="button" class="screen-tab" role="tab" id="screen-tab-chronic" aria-controls="screen-panel-chronic" aria-selected="false" data-screen="chronic">Diabetes / BP</button>
+            <button type="button" class="screen-tab" role="tab" id="screen-tab-industrial" aria-controls="screen-panel-industrial" aria-selected="false" data-screen="industrial">Industrial</button>
+          </div>
+            <div class="screen-panel is-active" role="tabpanel" id="screen-panel-young" aria-labelledby="screen-tab-young">
+              <div class="screen-panel__info">
+                <h3>Young Adults (18 – 30)</h3>
+                <p>A baseline check helps you know your normal values early and spot anemia, vitamin deficiency or thyroid issues that often go unnoticed.</p>
+                <span class="screen-freq">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                  Suggested frequency: <strong>Once every 1 – 2 years</strong>
+                </span>
+              </div>
+              <div class="screen-panel__tests">
+                <span class="screen-panel__label">Recommended tests</span>
+                <ul class="screen-tests">
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Complete Blood Count (CBC)</li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Blood Sugar (Fasting)</li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Thyroid Profile (TSH)</li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Vitamin D &amp; B12</li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Urine Routine</li>
+                </ul>
+                <button type="button" class="btn btn--primary btn--sm screen-book-btn" data-screen-title="Young Adults (18 – 30)" data-service="Complete Full Body Checkup">Ask About These Tests</button>
+              </div>
+            </div>
+            <div class="screen-panel" role="tabpanel" id="screen-panel-adult" aria-labelledby="screen-tab-adult" hidden>
+              <div class="screen-panel__info">
+                <h3>Working Adults (30 – 45)</h3>
+                <p>Long work hours, stress and sedentary routines raise the risk of diabetes, high cholesterol and fatty liver. Screening catches them while they are easy to manage.</p>
+                <span class="screen-freq">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                  Suggested frequency: <strong>Once a year</strong>
+                </span>
+              </div>
+              <div class="screen-panel__tests">
+                <span class="screen-panel__label">Recommended tests</span>
+                <ul class="screen-tests">
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>CBC</li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Fasting Sugar &amp; HbA1c</li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Lipid Profile</li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Liver &amp; Kidney Function</li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Thyroid Profile</li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Resting ECG</li>
+                </ul>
+                <button type="button" class="btn btn--primary btn--sm screen-book-btn" data-screen-title="Working Adults (30 – 45)" data-service="Complete Full Body Checkup">Ask About These Tests</button>
+              </div>
+            </div>
+            <div class="screen-panel" role="tabpanel" id="screen-panel-mid" aria-labelledby="screen-tab-mid" hidden>
+              <div class="screen-panel__info">
+                <h3>Adults 45 – 60</h3>
+                <p>Heart disease and diabetes risk climb sharply after 45. A yearly full-body checkup plus cardiac evaluation is strongly recommended.</p>
+                <span class="screen-freq">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                  Suggested frequency: <strong>Once a year</strong>
+                </span>
+              </div>
+              <div class="screen-panel__tests">
+                <span class="screen-panel__label">Recommended tests</span>
+                <ul class="screen-tests">
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Full Body Checkup</li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>HbA1c</li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Lipid Profile</li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>12-Lead ECG</li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>TMT (if advised by doctor)</li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Vitamin D &amp; B12</li>
+                </ul>
+                <button type="button" class="btn btn--primary btn--sm screen-book-btn" data-screen-title="Adults 45 – 60" data-service="Complete Full Body Checkup">Ask About These Tests</button>
+              </div>
+            </div>
+            <div class="screen-panel" role="tabpanel" id="screen-panel-senior" aria-labelledby="screen-tab-senior" hidden>
+              <div class="screen-panel__info">
+                <h3>Senior Citizens (60+)</h3>
+                <p>Regular monitoring helps manage chronic conditions, medication side-effects and bone health. Morning slots are ideal for comfortable fasting samples.</p>
+                <span class="screen-freq">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                  Suggested frequency: <strong>Every 6 – 12 months</strong>
+                </span>
+              </div>
+              <div class="screen-panel__tests">
+                <span class="screen-panel__label">Recommended tests</span>
+                <ul class="screen-tests">
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>CBC &amp; ESR</li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Sugar &amp; HbA1c</li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Kidney Function &amp; Electrolytes</li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Lipid Profile</li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>ECG</li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Chest X-Ray (if advised)</li>
+                </ul>
+                <button type="button" class="btn btn--primary btn--sm screen-book-btn" data-screen-title="Senior Citizens (60+)" data-service="Complete Full Body Checkup">Ask About These Tests</button>
+              </div>
+            </div>
+            <div class="screen-panel" role="tabpanel" id="screen-panel-chronic" aria-labelledby="screen-tab-chronic" hidden>
+              <div class="screen-panel__info">
+                <h3>Diabetes or High BP Patients</h3>
+                <p>If you are already on treatment, periodic tests show whether your sugar, cholesterol and kidneys are under control and help your doctor fine-tune medicines.</p>
+                <span class="screen-freq">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                  Suggested frequency: <strong>Every 3 – 6 months</strong>
+                </span>
+              </div>
+              <div class="screen-panel__tests">
+                <span class="screen-panel__label">Recommended tests</span>
+                <ul class="screen-tests">
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Fasting &amp; PP Sugar</li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>HbA1c (every 3 months)</li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Lipid Profile</li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Kidney Function (KFT)</li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Urine Routine</li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Resting ECG</li>
+                </ul>
+                <button type="button" class="btn btn--primary btn--sm screen-book-btn" data-screen-title="Diabetes or High BP Patients" data-service="Diabetes &amp; Heart Care">Ask About These Tests</button>
+              </div>
+            </div>
+            <div class="screen-panel" role="tabpanel" id="screen-panel-industrial" aria-labelledby="screen-tab-industrial" hidden>
+              <div class="screen-panel__info">
+                <h3>Industrial &amp; Factory Workers</h3>
+                <p>Workers in Vapi GIDC and nearby industries need regular fitness assessment for compliance and early detection of occupational health effects.</p>
+                <span class="screen-freq">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                  Suggested frequency: <strong>At joining + yearly</strong>
+                </span>
+              </div>
+              <div class="screen-panel__tests">
+                <span class="screen-panel__label">Recommended tests</span>
+                <ul class="screen-tests">
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Pre-Employment Medical</li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>CBC &amp; Blood Group</li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Chest X-Ray</li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>ECG</li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Urine Routine</li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Fitness Certificate Support</li>
+                </ul>
+                <button type="button" class="btn btn--primary btn--sm screen-book-btn" data-screen-title="Industrial & Factory Workers" data-service="Industrial &amp; Pre-Employment Checkup">Ask About These Tests</button>
+              </div>
+            </div>
+        </div>
+
+        <p class="screen-disclaimer">
+          This guide is for general awareness only. Your doctor may recommend a different set of tests based on your
+          symptoms and medical history.
+        </p>
+      </div>
+    </section>
+
     <!-- About & Patient Preparation Guide -->
     <section class="section" id="guide">
       <div class="container split-grid">
@@ -930,6 +1159,36 @@
               <strong>Prime Koparli Road Location</strong>
               <span>Shop No. 21, 1st Floor, Chamunda Dream City, opposite Dhanlaxmi Building, Chhiri, Vapi.</span>
             </div>
+          </div>
+
+          <div class="visit-checklist">
+            <h3>Before-You-Visit Checklist</h3>
+            <ul class="checklist">
+              <li>
+                <span class="checklist__tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                <span><strong>Doctor's prescription</strong>Plus any previous reports for comparison.</span>
+              </li>
+              <li>
+                <span class="checklist__tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                <span><strong>Photo ID</strong>Required for pre-employment &amp; corporate checkups.</span>
+              </li>
+              <li>
+                <span class="checklist__tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                <span><strong>Loose sleeves</strong>Makes blood sample collection quick and comfortable.</span>
+              </li>
+              <li>
+                <span class="checklist__tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                <span><strong>Sports shoes for TMT</strong>Light meal 2 hrs before; avoid heavy exercise that day.</span>
+              </li>
+              <li>
+                <span class="checklist__tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                <span><strong>No oil / lotion on chest</strong>Helps ECG electrodes stick properly for a clear trace.</span>
+              </li>
+              <li>
+                <span class="checklist__tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                <span><strong>Remove metal for X-Ray</strong>Jewellery, belts &amp; accessories with metal parts.</span>
+              </li>
+            </ul>
           </div>
         </div>
 
@@ -989,6 +1248,54 @@
                 We are situated at Shop No. 21 on the 1st Floor of Chamunda Dream City, Koparli Road, directly opposite
                 Dhanlaxmi Building in Chhiri / Chharwada, Vapi (396195). Use Plus Code <code>9WHP+F3 Vapi</code> or tap
                 "Get Google Maps Directions" on this page.
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <span>Can I take my regular medicines before a blood test?</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="accordion-panel">
+                In most cases you can continue your regular medicines with plain water. For sugar or thyroid tests, inform our desk team about the medicines you take so the sample timing can be planned correctly. Always follow your doctor's specific advice.
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <span>Is an ECG test painful? How long does it take?</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="accordion-panel">
+                No. A 12-Lead ECG is completely painless and non-invasive. Small electrodes are placed on the chest, arms and legs to record your heart rhythm, and the recording itself takes only a few minutes.
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <span>What should I wear and eat before a TMT (Treadmill Stress Test)?</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="accordion-panel">
+                Wear comfortable clothes and sports shoes, have a light meal about 2 hours before the test, and avoid smoking or caffeine beforehand. Bring your previous cardiac reports and a list of current medicines.
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <span>Do you handle group or corporate health checkups?</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="accordion-panel">
+                Yes. We coordinate pre-employment, annual and half-yearly staff screenings for factories, offices and GIDC companies in and around Vapi. Call us to plan a group schedule.
               </div>
             </div>
           </div>
@@ -1309,6 +1616,7 @@
           <ul class="footer-links">
             <li><a href="#services">Diagnostic Services</a></li>
             <li><a href="#packages">Health Packages</a></li>
+            <li><a href="#screening">Screening Guide by Age</a></li>
             <li><a href="#guide">Patient Preparation</a></li>
             <li><a href="#reviews">Patient Reviews</a></li>
             <li><a href="#book">Book a Test</a></li>
@@ -1358,6 +1666,20 @@
       Directions ↗
     </a>
   </div>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    href="https://wa.me/917383282266?text=Hello%20Odhav%20Diagnostics%2C%20I%20would%20like%20to%20enquire%20about%20a%20test."
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with Odhav Diagnostics on WhatsApp"
+  >
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.43 9.43 0 0 1-4.8-1.32l-.35-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.43 9.45-9.43a9.38 9.38 0 0 1 6.68 2.77 9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.45 9.43zm8.04-17.47A11.3 11.3 0 0 0 12.04.7C5.77.7.67 5.8.67 12.06c0 2 .52 3.96 1.52 5.68L.57 23.3l5.7-1.5a11.33 11.33 0 0 0 5.77 1.47h.01c6.26 0 11.36-5.1 11.37-11.36 0-3.04-1.18-5.89-3.34-8.04z"/>
+    </svg>
+    <span class="whatsapp-float__label">Chat on WhatsApp</span>
+  </a>
 
   <!-- Desktop Back to Top Button -->
   <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
